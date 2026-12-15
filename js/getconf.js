@@ -23,7 +23,14 @@ function apply_conf(isindex = false) {
       }
     }
 
-    console.log(index);
+    if (
+  window.location.hostname === "localhost" ||
+  window.location.hostname === "127.0.0.1"
+) {
+  index["baseurl"] = isindex ? "" : "../";
+}
+
+console.log(index);
 
     // Replace __baseurl__ in all src and href attributes
     if (index["baseurl"]) {
