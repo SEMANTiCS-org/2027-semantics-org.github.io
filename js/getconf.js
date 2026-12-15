@@ -44,6 +44,7 @@ function apply_conf(isindex = false) {
 }
 
 
+
 function apply_conf_onfunc(callbkfunc, isindex = false) {
   var base = "../";
 
@@ -58,7 +59,7 @@ function apply_conf_onfunc(callbkfunc, isindex = false) {
     for (var i = 0; i < lines.length; i++) {
       var line = lines[i].trim();
 
-      if (line[0] == "#" || line == "") {
+      if (line === "" || line.startsWith("#") || line.startsWith("[")) {
         continue;
       }
 
@@ -68,6 +69,15 @@ function apply_conf_onfunc(callbkfunc, isindex = false) {
         index[parts[0].trim()] = parts.slice(1).join("=").trim();
       }
     }
+
+    if (
+      window.location.hostname === "localhost" ||
+      window.location.hostname === "127.0.0.1"
+    ) {
+      index["baseurl"] = isindex ? "" : "../";
+    }
+
+    console.log("Configuration:", index);
 
     callbkfunc(index, isindex);
   });
